@@ -1,3 +1,22 @@
-console.log("Formation javaScript");
-alert("Formation javaScript");
-document.writeln("Formation javaScript");
+let entier;
+entier = 10
+
+console.log(entier);
+
+let  reel = 23.5
+console.log(typeof reel, reel);
+
+let chaineCaracteres = "Bonjour le monde!";
+console.log(typeof chaineCaracteres, chaineCaracteres);
+
+const PI = 22/7;
+console.log(PI);
+
+const OTHER_CONSTANT = 3.14;
+console.log(OTHER_CONSTANT);
+
+const IS_TRAINNER = true;
+console.log(typeof IS_TRAINNER, IS_TRAINNER);
+
+let numbers = [1, 2, 3, 4, 5];
+console.log(typeof numbers, numbers);
