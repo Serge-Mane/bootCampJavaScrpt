@@ -1,13 +1,21 @@
-//Lire le contenu des balises h1
-const CONTENT_OF_H1_TAGS = document.getElementsByTagName("h1");
+function calculer() {
+  const firstNumberInput = document.getElementById("firstNumber");
+  const valueOffirstNumberInput = firstNumberInput.value;
+  console.log(valueOffirstNumberInput);
 
-//Afficher le contenu des balises h1 dans la console
-console.log(CONTENT_OF_H1_TAGS);
+  /**
+   * Deux façons de recuperer la valeur d'un input en JavaScript
+   * soit la premiere façon en en haut soit la deuxieme façon en bas
+   */
+  const secondNumberInput = document.getElementById("secondNumber").value;
+  console.log(secondNumberInput);
 
-//Contemu de la premiere balise h1
-const FIRST_H1 = CONTENT_OF_H1_TAGS[0];
-console.log(FIRST_H1.innerHTML);
+  const resultat = 1 * valueOffirstNumberInput + 1 * secondNumberInput;
+  console.log(resultat);
 
-//Libelle du bouton
-const BUTTON = document.getElementById("Calculer");
-console.log(BUTTON.innerText);
+  /**
+   * Afficher le resultat dans le paragraphe dont l'id est "result"
+   * Particulièrement sur la page operations.html
+   */
+  document.getElementById("result").innerHTML = "Le resultat est : " + resultat;
+}
