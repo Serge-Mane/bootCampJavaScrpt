@@ -15,7 +15,8 @@ function calculer(event) {
 
   // Les initiales d'un nom
   const firstNameAndLastName = valueOffulname.split(" ");
-  const initials = `${firstNameAndLastName[0][0]}${firstNameAndLastName[0][1]}`;
+  console.log("Les initiales sont : " + firstNameAndLastName);
+  const initials = `${firstNameAndLastName[0][0]}${firstNameAndLastName[1][0]}`;
 
   // La longueur d'une chaine de caractere
   const longueurName = valueOffulname.length;
