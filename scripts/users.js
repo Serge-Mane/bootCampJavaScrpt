@@ -1,12 +1,15 @@
+//fonction pour traiter la reponse
+function handleResponse(response) {
+  return response.json();
+}
+
+//fonction pour traiter les donnees
+const handleData = (data) => {
+  console.log(data);
+};
+
 function fetchUsers() {
-  const resultat = fetch("https://jsonplaceholder.typicode.com/users") //C'est faire une requete HTTP
-    //On attend la reponse de la requete HTTP
-    .then(function (response) {
-      return response.json(); //On transforme la reponse en JSON
-    })
-    //On recupere les donnees JSON
-    .then(function (data) {
-      console.log(data); //On affiche les donnees dans la console
-      return data; //On retourne les donnees
-    });
+  const resultat = fetch("https://jsonplaceholder.typicode.com/users") //faire une requete fetch
+    .then((response) => handleResponse(response)) //traiter la reponse avec la fonction handleResponse
+    .then((data) => handleData(data)); //traiter les donnees avec la fonction handleData
 }
