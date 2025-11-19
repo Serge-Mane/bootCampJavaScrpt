@@ -5,7 +5,17 @@ function handleResponse(response) {
 
 //fonction pour traiter les donnees
 const handleData = (data) => {
-  console.log(data);
+  let tableLines = ""
+  for (let index = 0; index < data.length; index++) {
+    const user = data[index];
+    const tableLine = `<tr>
+       <td>${user.name}</td>
+        <td>${user.phone}</td>
+        <td>${user.email}</td>
+    </tr>`;
+    tableLines = tableLines + tableLine
+  }
+  document.getElementById("users-table-body").innerHTML = tableLines
 };
 
 function fetchUsers() {
