@@ -10,25 +10,8 @@ const handleData = (data) => {
 
 //Quand on clique sur table on execute la fonction displayTable
 const displayTable = () => {
-  let tableLines = "";
-  // DEPRECATED
-  for (let index = 0; index < users.length; index++) {
-    const user = users[index];
-    const tableLine = `
-          <tr>
-              <td>${user.name}</td>
-              <td>${user.phone}</td>
-              <td>${user.email}</td>
-          </tr>
-      `;
-    tableLines = tableLines + tableLine;
-  }
-  console.log("====================================");
-  console.log(users);
-  console.log("====================================");
-
-  //Recommander mais c'est la meme chose avec le for en haut
   const usersAsTable = users.map(
+    //Destructuration
     ({ name, phone, email, address: { street } }) =>
       `
           <tr>
@@ -47,26 +30,17 @@ const displayTable = () => {
   const table = document.getElementById("users-table");
   table.classList.remove("d-none"); //rendre la table visible
   table.classList.add("table");
+  //Pour afficher sur la page web
   document.getElementById("users-body").innerHTML = usersAsTable.join("");
 };
 
-//Quand on clique sur grille on execute la fonction displayGrid ici aussi ya deux methodes
+/**
+ * /Quand on clique sur grille on execute la fonction displayGrid ici aussi ya deux methodes
+ *
+ */
 const displayGrid = () => {
-  let cells = "";
-  users.forEach((user) => {
-    const cell = `
-    <div class="col">
-            <div class="card">
-                <div class="card-body">
-                <h3>${user.name}</h3>
-                <p>${user.phone}</p>
-                <p>${user.email}</p>
-            </div></div>
-            </div>
-        `;
-    cells = cells + cell;
-  });
   const usersAsCells = users.map(
+    //Pas destructuration
     (user) =>
       `
           <div class="col">
@@ -90,7 +64,11 @@ const displayGrid = () => {
   usersGrid.classList.add("row"); //ajuter une ligne
   usersGrid.classList.add("g-4"); //Espacement entre les grilles
   usersGrid.classList.add("row-cols-2"); //ligne de deux colonnes
+  /**
+   * Pour afficher sur la page web les deux sont valables
+   */
   usersGrid.innerHTML = usersAsCells.join("");
+  //document.getElementById("users-grid").innerHTML = usersAsCells.join("");
 };
 
 const search = () => {
